@@ -11,9 +11,12 @@ export default function OpportunityDetailPage() {
 
   const opportunityId = Number(params.id);
 
+  // Only verified opportunities may be displayed publicly.
   const opportunity = opportunities.find(
-  (item) => item.id === opportunityId
-);
+    (item) =>
+      item.id === opportunityId &&
+      item.verificationStatus === "Verified"
+  );
 
     function getOpportunityTiming() {
       if (!opportunity || !opportunity.eventStartDate) {

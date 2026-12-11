@@ -355,12 +355,19 @@ export default function AboutPage() {
                   {pillar.description}
                 </p>
 
+                {/* Enable only pillars available in the initial release. */}
+                {pillar.href === "/radar" || pillar.href === "/events" ? (
                 <a
                   href={pillar.href}
                   className={`whitespace-nowrap text-xs font-bold tracking-widest transition hover:underline ${pillar.accent}`}
                 >
                   {pillar.link} ↗
                 </a>
+              ) : (
+                <span className="whitespace-nowrap font-mono text-xs font-bold tracking-widest text-slate-500">
+                  COMING SOON
+                </span>
+              )}
               </article>
             ))}
           </div>

@@ -5,14 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+// Public navigation for the initial release.
+// Reserved sections will be enabled as development progresses.
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Events", href: "/events" },
   { name: "Radar", href: "/radar" },
-  { name: "Build", href: "/build" },
-  { name: "Connect", href: "/connect" },
-  { name: "Showcase", href: "/showcase" },
-  { name: "About", href: "/about" },
+  { name: "Info", href: "/about" },
 ];
 
 export default function Navbar() {
