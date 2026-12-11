@@ -1,14 +1,35 @@
+// Central registry of supported opportunity categories.
+export const OPPORTUNITY_CATEGORIES = [
+  "Workshop",
+  "Competition",
+  "Networking",
+  "Conference",
+  "Professional Development",
+  "Internship",
+  "Scholarship",
+  "Portfolio Review",
+  "Career Development",
+  "Creative Challenge",
+  "Webinar",
+  "Seminar",
+  "Bootcamp",
+  "Hackathon",
+  "Certification",
+  "Mentorship",
+  "Fellowship",
+  "Research Opportunity",
+  "Career Fair",
+  "Information Session",
+  "Panel Discussion",
+  "Community Event",
+  "Volunteer Opportunity",
+  "Other",
+  "Unclassified",
+] as const;
+
+// Derive the category type from the centralized registry.
 export type OpportunityCategory =
-  | "Workshop"
-  | "Competition"
-  | "Networking"
-  | "Conference"
-  | "Professional Development"
-  | "Internship"
-  | "Scholarship"
-  | "Portfolio Review"
-  | "Career Development"
-  | "Creative Challenge";
+  (typeof OPPORTUNITY_CATEGORIES)[number];
 
 export type AttendanceFormat =
   | "Virtual"
