@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Opportunity Engine (OE)
+
+### Turn Potential into Momentum.
+
+Opportunity Engine is a professional development platform designed to help students, emerging professionals, and independent creators discover opportunities, develop practical skills, establish meaningful connections, collaborate on projects, and showcase their accomplishments.
+
+## Mission
+
+Make professional development more accessible by connecting individuals with credible, relevant, and actionable opportunities, regardless of geographic location or financial limitations.
+
+Opportunity Engine prioritizes virtual, free, and affordable opportunities, particularly for students and individuals who cannot easily attend in-person events.
+
+## Core Pillars
+
+| Pillar | Purpose |
+|---|---|
+| IGNITION | Discover professional and educational opportunities. |
+| BUILD | Develop practical skills through learning resources and projects. |
+| CONNECT | Establish professional connections and find collaborators. |
+| ACCELERATE | Participate in industry events and professional development activities. |
+| SHOWCASE | Present projects, accomplishments, and creative work. |
+
+## Current Features
+
+- Opportunity Radar with search and filtering.
+- Events directory with calendar and timeline views.
+- Individual opportunity detail pages.
+- Administrator opportunity management interface.
+- Opportunity verification and status tracking.
+- Verification history.
+- Featured opportunity management.
+- Browser-based data persistence.
+- Responsive desktop and mobile navigation.
+- Public access restrictions for unfinished features.
+
+## Development Status
+
+Opportunity Engine is currently in active development.
+
+| Section | Status |
+|---|---|
+| Home | Implemented |
+| Info | Implemented |
+| Radar | Implemented |
+| Events | Implemented |
+| Administration | In Development |
+| Build | Reserved |
+| Connect | Reserved |
+| Showcase | Reserved |
+
+Implemented sections remain subject to continued development, testing, and refinement.
+
+## Opportunity Intelligence
+
+A planned AI-assisted subsystem designed to streamline opportunity discovery, verification, and monitoring.
+
+### Scout
+
+Researches publicly available opportunities and gathers potential leads for administrator review.
+
+### Registrar
+
+Assists with verifying opportunity information, including official sources, registration requirements, eligibility, attendance formats, costs, and important dates.
+
+### Sentinel
+
+Monitors published opportunities for changes, cancellations, expired deadlines, and outdated information.
+
+All AI-discovered opportunities will require administrator approval before public publication.
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Turbopack
+- ESLint
+- Node.js
+- Git and GitHub
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Install Dependencies
+
+```bash
+npm ci
+```
+
+### Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+### Start Production Server
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Run Linting
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+```
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+opportunityengine/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── about/
+│   │   ├── admin/
+│   │   ├── build/
+│   │   ├── connect/
+│   │   ├── events/
+│   │   ├── radar/
+│   │   │   └── [id]/
+│   │   ├── showcase/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── Navbar.tsx
+│   │   └── OpportunityProvider.tsx
+│   └── lib/
+│       └── opportunities.ts
+├── AGENTS.md
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development Roadmap
+
+- [x] OE-001: Project baseline and repository initialization
+- [x] OE-002: Public access restrictions
+- [ ] OE-003: Opportunity data architecture
+- [ ] OE-004: Persistent database integration
+- [ ] OE-005: Administrator authentication
+- [ ] OE-006: Master Tracker spreadsheet import
+- [ ] OE-007: Opportunity inventory management
+- [ ] OE-008: Administrator vetting queue
+- [ ] OE-009: Approved opportunity publication
+- [ ] OE-010: Opportunity Intelligence / Scout
+- [ ] OE-011: Opportunity Intelligence / Registrar
+- [ ] OE-012: Opportunity Intelligence / Sentinel
+
+## Development Principles
+
+- Accessibility and affordability.
+- Credible information and official sources.
+- Human oversight of AI-assisted operations.
+- Secure and responsible data management.
+- Modular and maintainable architecture.
+- Incremental development and regression testing.
+- Transparent opportunity verification.
+
+## Deployment Notice
+
+Opportunity Engine is currently a development-stage application. Administrator authentication, persistent server-side storage, and server-side data protection must be implemented before public deployment.
+
+---
+
+**OPPORTUNITY ENGINE**
+
+*Discover. Develop. Connect. Accelerate. Showcase.*
+
+*Turn Potential into Momentum.*
