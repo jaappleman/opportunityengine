@@ -1,14 +1,72 @@
+// Central registry of supported opportunity categories.
+export const OPPORTUNITY_CATEGORIES = [
+  "Workshop",
+  "Competition",
+  "Networking",
+  "Conference",
+  "Professional Development",
+  "Internship",
+  "Scholarship",
+  "Portfolio Review",
+  "Career Development",
+  "Creative Challenge",
+  "Webinar",
+  "Seminar",
+  "Bootcamp",
+  "Hackathon",
+  "Certification",
+  "Mentorship",
+  "Fellowship",
+  "Research Opportunity",
+  "Career Fair",
+  "Information Session",
+  "Panel Discussion",
+  "Community Event",
+  "Volunteer Opportunity",
+  "Other",
+  "Unclassified",
+] as const;
+
+// Derive the category type from the centralized registry.
 export type OpportunityCategory =
-  | "Workshop"
-  | "Competition"
-  | "Networking"
-  | "Conference"
-  | "Professional Development"
-  | "Internship"
-  | "Scholarship"
-  | "Portfolio Review"
-  | "Career Development"
-  | "Creative Challenge";
+  (typeof OPPORTUNITY_CATEGORIES)[number];
+
+// ==================== Discovery Metadata ====================
+
+// Records the origin and initial discovery of an opportunity.
+export interface OpportunityDiscovery {
+  discoveryMethod: DiscoveryMethod;
+  discoveredAt: string | null;
+  discoverySource: string;
+  discoveryNotes: string;
+}
+
+// Creates default discovery metadata for records
+// whose original discovery information is unknown.
+export function createDefaultDiscovery(): OpportunityDiscovery {
+  return {
+    discoveryMethod: "Unknown",
+    discoveredAt: null,
+    discoverySource: "",
+    discoveryNotes: "",
+  };
+}
+
+// ==================== Discovery Methods ====================
+
+// Centralized registry of supported opportunity discovery methods.
+export const DISCOVERY_METHODS = [
+  "Manual Entry",
+  "Spreadsheet Import",
+  "Scout Discovery",
+  "Community Submission",
+  "Partner Submission",
+  "Unknown",
+] as const;
+
+// Derive the discovery method type from the centralized registry.
+export type DiscoveryMethod =
+  (typeof DISCOVERY_METHODS)[number];
 
 export type AttendanceFormat =
   | "Virtual"
@@ -74,6 +132,9 @@ export interface Opportunity {
   verificationStatus: VerificationStatus;
   lastVerifiedAt: string | null;
   featured: boolean;
+
+  // Records the origin and initial discovery of the opportunity.
+  discovery?: OpportunityDiscovery;
 }
 
 // Demonstration records.

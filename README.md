@@ -1,6 +1,6 @@
 # Opportunity Engine (OE)
 
-### Turn Potential into Momentum.
+### Turn Potential into Momentum. 
 
 Opportunity Engine is a professional development platform designed to help students, emerging professionals, and independent creators discover opportunities, develop practical skills, establish meaningful connections, collaborate on projects, and showcase their accomplishments.
 
