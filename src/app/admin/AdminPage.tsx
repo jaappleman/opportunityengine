@@ -3,7 +3,13 @@
 import { useState } from "react";
 
 import { useOpportunities } from "@/components/OpportunityProvider";
-import type { Opportunity } from "@/lib/opportunities";
+import {
+  OPPORTUNITY_CATEGORIES,
+  DISCOVERY_METHODS,
+  createDefaultDiscovery,
+  type DiscoveryMethod,
+  type Opportunity,
+} from "@/lib/opportunities";
 
 function isValidWebUrl(value: string) {
   try {
@@ -80,6 +86,42 @@ function getVerificationIssues(opportunity: Opportunity): string[] {
   return issues;
 }
 
+// Display compact discovery metadata for an opportunity.
+function DiscoverySummary({
+  opportunity,
+}: {
+  opportunity: Opportunity;
+}) {
+  const discovery =
+    opportunity.discovery ?? createDefaultDiscovery();
+
+  const discoveryDate = discovery.discoveredAt
+    ? new Date(discovery.discoveredAt)
+    : null;
+
+  const formattedDate =
+    discoveryDate &&
+    !Number.isNaN(discoveryDate.getTime())
+      ? discoveryDate.toLocaleString()
+      : "Unknown";
+
+  return (
+    <div className="mt-3 space-y-1 border-l border-blue-300/25 pl-3">
+      <p className="font-mono text-[10px] text-blue-300">
+        DISCOVERY / {discovery.discoveryMethod.toUpperCase()}
+      </p>
+
+      <p className="break-words text-xs text-slate-400">
+        Source: {discovery.discoverySource.trim() || "Unknown"}
+      </p>
+
+      <p className="text-xs text-slate-500">
+        Discovered: {formattedDate}
+      </p>
+    </div>
+  );
+}
+
 export default function AdminPage() {
   const [editingOpportunity, setEditingOpportunity] =
     useState<Opportunity | null>(null);
@@ -114,6 +156,10 @@ export default function AdminPage() {
       verificationStatus: "Unverified",
       lastVerifiedAt: null,
       featured: false,
+      discovery: {
+        ...createDefaultDiscovery(),
+        discoveryMethod: "Manual Entry",
+      },
     });
   const {
     opportunities: allOpportunities,
@@ -142,6 +188,11 @@ function handleCreateOpportunity() {
     verificationStatus: "Unverified",
     lastVerifiedAt: null,
     featured: false,
+    discovery: {
+      ...(newOpportunity.discovery ?? createDefaultDiscovery()),
+      discoveryMethod:
+        newOpportunity.discovery?.discoveryMethod ?? "Manual Entry",
+    },
   });
 
   setNewOpportunity({
@@ -167,6 +218,10 @@ function handleCreateOpportunity() {
     verificationStatus: "Unverified",
     lastVerifiedAt: null,
     featured: false,
+    discovery: {
+      ...createDefaultDiscovery(),
+      discoveryMethod: "Manual Entry",
+    },
   });
 
   setIsCreatingOpportunity(false);
@@ -483,16 +538,11 @@ function handleCreateOpportunity() {
     }
     className="w-full border border-blue-300/20 bg-[#0D1B2E] px-4 py-4 text-[#F4F0E5] outline-none transition-all focus:border-orange-400 focus:bg-[#101F35]"
   >
-    <option value="Workshop">Workshop</option>
-    <option value="Competition">Competition</option>
-    <option value="Networking">Networking</option>
-    <option value="Conference">Conference</option>
-    <option value="Professional Development">Professional Development</option>
-    <option value="Internship">Internship</option>
-    <option value="Scholarship">Scholarship</option>
-    <option value="Portfolio Review">Portfolio Review</option>
-    <option value="Career Development">Career Development</option>
-    <option value="Creative Challenge">Creative Challenge</option>
+    {OPPORTUNITY_CATEGORIES.map((category) => (
+  <option key={category} value={category}>
+    {category}
+  </option>
+))}
   </select>
 </div>
 
@@ -835,7 +885,110 @@ function handleCreateOpportunity() {
     <option value="None">None</option>
   </select>
 </div>
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-blue-300/20 pt-7">
+{/* Discovery and source intelligence */}
+<div className="mt-8 border-t border-blue-300/20 pt-7">
+  <p className="mb-6 font-mono text-xs font-bold tracking-[0.25em] text-orange-400">
+    DISCOVERY / SOURCE INTELLIGENCE
+  </p>
+
+  {/* Discovery method */}
+  <div className="mt-6">
+    <label
+      htmlFor="create-discovery-method"
+      className="mb-2 block font-mono text-xs font-bold tracking-[0.2em] text-blue-300"
+    >
+      20 / DISCOVERY METHOD
+    </label>
+
+    <select
+      id="create-discovery-method"
+      value={
+        newOpportunity.discovery?.discoveryMethod ??
+        "Manual Entry"
+      }
+      onChange={(event) =>
+        setNewOpportunity((current) => ({
+          ...current,
+          discovery: {
+            ...(current.discovery ?? createDefaultDiscovery()),
+            discoveryMethod:
+              event.target.value as DiscoveryMethod,
+          },
+        }))
+      }
+      className="w-full border border-blue-300/20 bg-[#0D1B2E] px-4 py-4 text-[#F4F0E5] outline-none transition-all focus:border-orange-400 focus:bg-[#101F35]"
+    >
+      {DISCOVERY_METHODS.map((method) => (
+        <option key={method} value={method}>
+          {method}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  {/* Original discovery source */}
+  <div className="mt-7">
+    <label
+      htmlFor="create-discovery-source"
+      className="mb-2 block font-mono text-xs font-bold tracking-[0.2em] text-blue-300"
+    >
+      21 / DISCOVERY SOURCE
+    </label>
+
+    <input
+      id="create-discovery-source"
+      type="text"
+      value={newOpportunity.discovery?.discoverySource ?? ""}
+      onChange={(event) =>
+        setNewOpportunity((current) => ({
+          ...current,
+          discovery: {
+            ...(current.discovery ?? createDefaultDiscovery()),
+            discoverySource: event.target.value,
+          },
+        }))
+      }
+      placeholder="Original website, spreadsheet, or organization"
+      className="w-full border border-blue-300/20 bg-[#0D1B2E] px-4 py-4 text-[#F4F0E5] outline-none transition-all placeholder:text-slate-500 focus:border-orange-400 focus:bg-[#101F35]"
+    />
+
+    <p className="mt-2 font-mono text-[10px] tracking-wider text-slate-500">
+      PROVENANCE // IDENTIFY THE ORIGINAL DISCOVERY SOURCE
+    </p>
+  </div>
+
+  {/* Initial discovery notes */}
+  <div className="mt-7">
+    <label
+      htmlFor="create-discovery-notes"
+      className="mb-2 block font-mono text-xs font-bold tracking-[0.2em] text-blue-300"
+    >
+      22 / DISCOVERY NOTES
+    </label>
+
+    <textarea
+      id="create-discovery-notes"
+      value={newOpportunity.discovery?.discoveryNotes ?? ""}
+      onChange={(event) =>
+        setNewOpportunity((current) => ({
+          ...current,
+          discovery: {
+            ...(current.discovery ?? createDefaultDiscovery()),
+            discoveryNotes: event.target.value,
+          },
+        }))
+      }
+      placeholder="Record initial observations and relevant discovery context."
+      rows={4}
+      className="w-full border border-blue-300/20 bg-[#0D1B2E] px-4 py-4 text-[#F4F0E5] outline-none transition-all placeholder:text-slate-500 focus:border-orange-400 focus:bg-[#101F35]"
+    />
+
+    <p className="mt-2 font-mono text-[10px] tracking-wider text-slate-500">
+      INTELLIGENCE // RETAIN FINDINGS FOR FUTURE VERIFICATION
+    </p>
+  </div>
+</div>
+<div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-blue-300/20 pt-7">
   <div>
     <p className="font-mono text-xs font-bold tracking-[0.2em] text-orange-400">
       INTAKE COMPLETE / READY FOR SUBMISSION
@@ -1024,16 +1177,11 @@ function handleCreateOpportunity() {
       }
       className="w-full border border-blue-300/20 bg-[#0D1B2E] px-4 py-4 text-[#F4F0E5] outline-none transition-all focus:border-blue-300 focus:bg-[#101F35]"
     >
-      <option value="Workshop">Workshop</option>
-      <option value="Competition">Competition</option>
-      <option value="Networking">Networking</option>
-      <option value="Conference">Conference</option>
-      <option value="Professional Development">Professional Development</option>
-      <option value="Internship">Internship</option>
-      <option value="Scholarship">Scholarship</option>
-      <option value="Portfolio Review">Portfolio Review</option>
-      <option value="Career Development">Career Development</option>
-      <option value="Creative Challenge">Creative Challenge</option>
+      {OPPORTUNITY_CATEGORIES.map((category) => (
+        <option key={category} value={category}>
+          {category}
+        </option>
+      ))}
     </select>
   </div>
 
@@ -1578,6 +1726,128 @@ function handleCreateOpportunity() {
   </div>
 </div>
 
+{/* Discovery and source intelligence */}
+<div className="mt-8 border-t border-blue-300/15 pt-7">
+  <div className="mb-6">
+    <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-blue-300">
+      DISCOVERY / SOURCE INTELLIGENCE
+    </p>
+
+    <h3 className="mt-2 text-lg font-bold text-[#F4F0E5]">
+      DISCOVERY & PROVENANCE
+    </h3>
+
+    <p className="mt-1 text-sm text-slate-400">
+      Manage the original discovery source and initial
+      intelligence associated with this opportunity.
+    </p>
+  </div>
+
+  <div className="border border-blue-300/20 bg-[#0D1B2E]/80 p-5 md:p-6">
+
+    {/* Discovery method */}
+    <label
+      htmlFor="edit-discovery-method"
+      className="mb-3 block font-mono text-xs font-bold tracking-[0.2em] text-blue-300"
+    >
+      20 / DISCOVERY METHOD
+    </label>
+
+    <select
+      id="edit-discovery-method"
+      value={
+        editingOpportunity.discovery?.discoveryMethod ??
+        "Unknown"
+      }
+      onChange={(event) =>
+        setEditingOpportunity({
+          ...editingOpportunity,
+          discovery: {
+            ...(editingOpportunity.discovery ??
+              createDefaultDiscovery()),
+            discoveryMethod:
+              event.target.value as DiscoveryMethod,
+          },
+        })
+      }
+      className="w-full border border-blue-300/20 bg-[#101F35] px-4 py-4 text-[#F4F0E5] outline-none transition-all focus:border-blue-300"
+    >
+      {DISCOVERY_METHODS.map((method) => (
+        <option key={method} value={method}>
+          {method}
+        </option>
+      ))}
+    </select>
+
+    {/* Original discovery source */}
+    <div className="mt-7">
+      <label
+        htmlFor="edit-discovery-source"
+        className="mb-2 block font-mono text-xs font-bold tracking-[0.2em] text-blue-300"
+      >
+        21 / DISCOVERY SOURCE
+      </label>
+
+      <input
+        id="edit-discovery-source"
+        type="text"
+        value={
+          editingOpportunity.discovery?.discoverySource ?? ""
+        }
+        onChange={(event) =>
+          setEditingOpportunity({
+            ...editingOpportunity,
+            discovery: {
+              ...(editingOpportunity.discovery ??
+                createDefaultDiscovery()),
+              discoverySource: event.target.value,
+            },
+          })
+        }
+        placeholder="Original website, spreadsheet, or organization"
+        className="w-full border border-blue-300/20 bg-[#101F35] px-4 py-4 text-[#F4F0E5] outline-none transition-all placeholder:text-slate-500 focus:border-blue-300"
+      />
+
+      <p className="mt-2 font-mono text-[10px] tracking-wider text-slate-500">
+        PROVENANCE // ORIGINAL DISCOVERY SOURCE
+      </p>
+    </div>
+
+    {/* Initial discovery notes */}
+    <div className="mt-7">
+      <label
+        htmlFor="edit-discovery-notes"
+        className="mb-2 block font-mono text-xs font-bold tracking-[0.2em] text-blue-300"
+      >
+        22 / DISCOVERY NOTES
+      </label>
+
+      <textarea
+        id="edit-discovery-notes"
+        value={
+          editingOpportunity.discovery?.discoveryNotes ?? ""
+        }
+        onChange={(event) =>
+          setEditingOpportunity({
+            ...editingOpportunity,
+            discovery: {
+              ...(editingOpportunity.discovery ??
+                createDefaultDiscovery()),
+              discoveryNotes: event.target.value,
+            },
+          })
+        }
+        placeholder="Record initial observations and relevant discovery context."
+        rows={4}
+        className="w-full border border-blue-300/20 bg-[#101F35] px-4 py-4 text-[#F4F0E5] outline-none transition-all placeholder:text-slate-500 focus:border-blue-300"
+      />
+
+      <p className="mt-2 font-mono text-[10px] tracking-wider text-slate-500">
+        INTELLIGENCE // DISCOVERY OBSERVATIONS AND CONTEXT
+      </p>
+    </div>
+  </div>
+</div>
           
 <div className="mt-8 border-t border-blue-300/15 pt-7">
   <div className="mb-6">
@@ -1847,6 +2117,7 @@ function handleCreateOpportunity() {
                   <p className="mt-3 font-mono text-[9px] tracking-[0.15em] text-slate-500">
                     RECORD ID / {opportunity.id}
                   </p>
+                  <DiscoverySummary opportunity={opportunity} />
                 </div>
               </div>
 
@@ -2027,6 +2298,8 @@ function handleCreateOpportunity() {
                   <p className="mt-3 font-mono text-[9px] tracking-[0.15em] text-slate-500">
                     RECORD ID / {opportunity.id}
                   </p>
+
+                  <DiscoverySummary opportunity={opportunity} />
 
                   {opportunity.featured && (
                     <span className="mt-3 inline-flex items-center gap-2 border border-yellow-400/30 bg-yellow-400/5 px-3 py-1.5 font-mono text-[9px] tracking-wider text-yellow-300">

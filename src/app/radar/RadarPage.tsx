@@ -3,15 +3,13 @@
 
 import { useMemo, useState } from "react";
 import { useOpportunities } from "@/components/OpportunityProvider";
+import { OPPORTUNITY_CATEGORIES } from "@/lib/opportunities";
 import Link from "next/link";
 
+// Populate the category filter from the centralized registry.
 const categories = [
   "All Categories",
-  "Workshop",
-  "Competition",
-  "Networking",
-  "Conference",
-  "Professional Development",
+  ...OPPORTUNITY_CATEGORIES,
 ];
 
 const formats = ["All Formats", "Virtual", "In Person", "Hybrid"];

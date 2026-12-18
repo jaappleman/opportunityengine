@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useOpportunities } from "@/components/OpportunityProvider";
+import { OPPORTUNITY_CATEGORIES } from "@/lib/opportunities";
 
 const eventTracks = [
   {
@@ -55,18 +56,10 @@ export default function EventsPage() {
   const [selectedFormat, setSelectedFormat] = useState("All Formats");
   const [selectedCost, setSelectedCost] = useState("All Costs");
 
+  // Populate the category filter from the centralized registry.
   const categories = [
-    "All Categories",
-    "Workshop",
-    "Competition",
-    "Networking",
-    "Conference",
-    "Professional Development",
-    "Internship",
-    "Scholarship",
-    "Portfolio Review",
-    "Career Development",
-    "Creative Challenge",
+  "All Categories",
+  ...OPPORTUNITY_CATEGORIES,
   ];
 
   const formats = ["All Formats", "Virtual", "In Person", "Hybrid"];
